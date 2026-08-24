@@ -1160,15 +1160,15 @@ app.use((req, res) => {
 // =====================================================
 const PORT = process.env.PORT || 3000;
 
-initDatabase().then(() => {
-    app.listen(PORT, () => {
-    console.log(`
+if (require.main === module) {
+    initDatabase().then(() => {
+        app.listen(PORT, () => {
+        console.log(`
 ╔════════════════════════════════════════════════════╗
 ║   🚀 MakeMy Trip Clone Backend Server Started     ║
 ╠════════════════════════════════════════════════════╣
 ║   Port:           ${PORT}                          ║
 ║   Environment:    Development                      ║
-║   Database:       MySQL                            ║
 ║   API Docs:       http://localhost:${PORT}/api/health  ║
 ╠════════════════════════════════════════════════════╣
 ║   Available Endpoints:                             ║
@@ -1191,16 +1191,16 @@ initDatabase().then(() => {
 ║   Cities: Mumbai, Delhi, Bengaluru, Goa,           ║
 ║           Chennai, Kolkata, Hyderabad, Jaipur      ║
 ╚════════════════════════════════════════════════════╝
-    `);
-    console.log(`✅ Server ready at http://localhost:${PORT}`);
-    console.log(`✅ Frontend served at http://localhost:${PORT}/index_new.html\n`);
-    });
-}).catch(err => {
-    console.warn('⚠️ Failed to initialize database, starting in in-memory fallback mode. Details:', err && err.code ? err.code : err);
-    FALLBACK_MEMORY_MODE = true;
-    pool = undefined;
-    app.listen(PORT, () => {
-    console.log(`
+        `);
+        console.log(`✅ Server ready at http://localhost:${PORT}`);
+        console.log(`✅ Frontend served at http://localhost:${PORT}/index_new.html\n`);
+        });
+    }).catch(err => {
+        console.warn('⚠️ Failed to initialize database, starting in in-memory fallback mode. Details:', err && err.code ? err.code : err);
+        FALLBACK_MEMORY_MODE = true;
+        pool = undefined;
+        app.listen(PORT, () => {
+        console.log(`
 ╔════════════════════════════════════════════════════╗
 ║   🚀 MakeMy Trip Clone Backend Server Started     ║
 ╠════════════════════════════════════════════════════╣
@@ -1229,11 +1229,14 @@ initDatabase().then(() => {
 ║   Cities: Mumbai, Delhi, Bengaluru, Goa,           ║
 ║           Chennai, Kolkata, Hyderabad, Jaipur      ║
 ╚════════════════════════════════════════════════════╝
-    `);
-    console.log(`✅ Server ready at http://localhost:${PORT}`);
-    console.log(`✅ Frontend served at http://localhost:${PORT}/index_new.html\n`);
+        `);
+        console.log(`✅ Server ready at http://localhost:${PORT}`);
+        console.log(`✅ Frontend served at http://localhost:${PORT}/index_new.html\n`);
+        });
     });
-});
+}
+
+module.exports = app;
 
 // =====================================================
 // IN-MEMORY FALLBACK DATA (used if DB not available)
