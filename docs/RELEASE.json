@@ -1,0 +1,45 @@
+{
+  "project": "UniqueTrip",
+  "version": "1.0",
+  "edition": "Travel Planning Edition",
+  "creator_and_project_owner": "Vaibhav Lande",
+  "implementation": "AI-assisted implementation; third-party credits and existing rights preserved",
+  "provenance_record_date": "2026-12-30",
+  "release_date": "2026-12-30",
+  "repository": "https://github.com/vaibhavlande54/unique-trip",
+  "live_url": "https://vaibhavlande54.github.io/unique-trip/",
+  "recorded_release_commit": "a1a1512b2a6aa3141c8d50043927e9865a8cac54",
+  "release_history": [
+    {
+      "commit": "f5eb3275d111c2a2d5e03b764d8c667b8d7659fe",
+      "summary": "Travel Planning Edition publication"
+    },
+    {
+      "commit": "9d2b7d54be9513960443a47b9752d42c36939bb6",
+      "summary": "Follow-up planner fix"
+    },
+    {
+      "commit": "a1a1512b2a6aa3141c8d50043927e9865a8cac54",
+      "summary": "Asset cache refresh; corresponding Android build"
+    }
+  ],
+  "license": "Existing licensing unchanged; no blanket new license applied.",
+  "rights": "Existing project and catalog credits remain intact. This record does not claim exclusive authorship of third-party or original project contributions or grant any new license.",
+  "release_scope": "The Travel Planning Edition source (android/, docs/, tests/ and root release documentation). Historical root HTML and the separately retained uniquetrip/ original server project are not covered by this edition-specific manifest and remain unchanged.",
+  "description": "A free destination recommender and local itinerary planner, with illustrative budget estimates for six travel categories. Not real-time booking, fares, reservations or payments.",
+  "verified_release_test_evidence": [
+    "6 automated planner test groups passed.",
+    "Browser checks verified six category estimates, recommendation, save/export and default filter.",
+    "Signed Android v1.0 APK, version code 3, Android 8+; v2/v3 signature and zip alignment verified during original build. Physical-device installation was not verified."
+  ],
+  "android_apk": {
+    "filename": "UniqueTrip-Android-v1.0.apk",
+    "sha256": "82516b7aa2e23e12bf6d91b27a904bc3e6a01675186fbc2ab98bf0a86759b283",
+    "bytes": 29568,
+    "version_code": 3,
+    "android_minimum": "8.0",
+    "signer_certificate_sha256": "07f5f4ab6e0a28f00e8b6f7d80cff4012f5099db2cc113ad3c0510e86b21907a",
+    "physical_device_install_verified": false
+  },
+  "integrity_note": "SHA-256 manifests and Git history document file integrity and recorded provenance; neither constitutes legal registration or conclusive proof of ownership."
+}

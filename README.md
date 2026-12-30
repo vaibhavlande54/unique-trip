@@ -1,5 +1,7 @@
 # UniqueTrip
 
+[Release and authorship record](RELEASE.md) · [Live release record](https://vaibhavlande54.github.io/unique-trip/release.html) · [Citation](CITATION.cff)
+
 **Published by Vaibhav Lande** · Travel Planning Edition v1.0
 
 UniqueTrip helps travelers discover suitable destinations, compare sample travel costs and build a personal trip plan for free.
