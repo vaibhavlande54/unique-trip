@@ -5,8 +5,8 @@ export const cities=['Mumbai','Pune','Delhi','Goa','Bengaluru','Hyderabad','Chen
 const coords=[[19.076,72.877],[18.52,73.856],[28.614,77.209],[15.299,74.124],[12.972,77.595],[17.385,78.487],[13.083,80.271],[22.573,88.364],[26.912,75.787],[23.023,72.571],[9.932,76.267],[21.145,79.088],[19.997,73.789],[18.99,75.76],[22.72,75.86],[26.85,80.95],[21.17,72.83],[31.63,74.87],[25.32,82.97],[30.73,76.78]];
 const radians=x=>x*Math.PI/180;
 export function distance(a,b){const x=coords[cities.indexOf(a)],y=coords[cities.indexOf(b)];if(!x||!y||a===b)throw Error('Choose two different listed cities.');const d=radians(y[0]-x[0]),e=radians(y[1]-x[1]);const h=Math.sin(d/2)**2+Math.cos(radians(x[0]))*Math.cos(radians(y[0]))*Math.sin(e/2)**2;return Math.round(6371*2*Math.asin(Math.sqrt(Math.min(1,h))));}
-export function recommend(p){const budget=Number(p.budget);if(!Number.isFinite(budget)||budget<0)throw Error('Enter a valid budget.');const category=budget<50000?'low':budget<100000?'medium':budget<200000?'high':'luxury';
-return destinations.filter(d=>d.basePrice<=budget&&(!p.nights||d.duration<=Number(p.nights))).map(d=>{
+export function recommend(p){const budget=Number(p.budget);if(!Number.isFinite(budget)||budget<0)throw Error('Enter a valid budget.');const nights=Number(p.nights||0);if(!Number.isFinite(nights)||nights<0)throw Error('Enter a valid duration.');const category=budget<50000?'low':budget<100000?'medium':budget<200000?'high':'luxury';
+return destinations.filter(d=>d.basePrice<=budget&&(!nights||d.duration<=nights)).map(d=>{
 const style=d.style.includes(p.style)?30:d.style.some(x=>(related[p.style]||[]).includes(x))?15:0;
 const activities=p.activities||[], matched=activities.filter(a=>d.activities.includes(a));
 const act=activities.length?40*matched.length/activities.length:40;
