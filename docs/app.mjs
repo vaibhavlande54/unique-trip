@@ -1,4 +1,4 @@
-import {cities,recommend,estimate,total,report} from './engine.mjs';
+import {cities,recommend,estimate,total,report} from './engine.mjs?v=3';
 const $=s=>document.querySelector(s), money=n=>'₹'+Number(n).toLocaleString('en-IN');
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
