@@ -1,0 +1,3 @@
+UniqueTrip — Travel Planning Edition
+Published by Vaibhav Lande, 2026.
+The existing UniqueTrip project and its destination catalog are retained. This release does not change the licensing of the original project or authorize reuse beyond existing rights.
